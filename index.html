@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070b0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>HealthQuest — Health, Habits & House</title>
+<style>
+:root{
+  --bg:#070b0e;
+  --bg2:#0b1116;
+  --card:#12181e;
+  --card2:#171e25;
+  --line:rgba(255,255,255,.06);
+  --txt:#eef4f7;
+  --dim:#8b98a3;
+  --faint:#5d6a75;
+  --teal:#6fe3f2;
+  --teal-soft:#8fd8e8;
+  --green:#12df7d;
+  --green-dim:rgba(18,223,125,.14);
+  --red:#ff5d5d;
+  --red-dim:rgba(255,93,93,.14);
+  --amber:#ffb547;
+  --blue:#6ea8ff;
+  --blue-dim:rgba(90,140,220,.14);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,sans-serif;
+  background:
+    radial-gradient(120% 60% at 50% -5%, rgba(38,84,96,.35), transparent 60%),
+    radial-gradient(90% 40% at 85% 8%, rgba(24,60,72,.25), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--txt);
+  min-height:100%;
+  -webkit-font-smoothing:antialiased;
+}
+#app{max-width:560px;margin:0 auto;padding:0 16px 110px;position:relative}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:center;
+  padding:calc(14px + env(safe-area-inset-top)) 0 12px;
+  background:linear-gradient(to bottom, rgba(7,11,14,.92) 65%, transparent);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+#page-title{font-size:15px;font-weight:800;letter-spacing:5px;text-transform:uppercase}
+#btn-settings{
+  position:absolute;right:0;top:50%;transform:translateY(-14px);
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--dim);display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+#btn-settings:active{background:var(--card2)}
+#btn-settings svg{width:18px;height:18px}
+
+/* ---------- Cards & sections ---------- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;margin-bottom:14px;
+}
+.sec-label{
+  font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;
+  color:var(--txt);margin:22px 2px 12px;display:flex;align-items:center;justify-content:space-between;
+}
+.pill{
+  font-size:12px;font-weight:700;letter-spacing:.3px;padding:5px 11px;border-radius:8px;
+  text-transform:none;
+}
+.pill.good{background:var(--green-dim);color:var(--green)}
+.pill.bad{background:var(--red-dim);color:var(--red)}
+.pill.flat{background:rgba(255,255,255,.07);color:var(--dim)}
+
+/* ---------- Orb ---------- */
+.orb-wrap{display:flex;justify-content:center;padding:26px 0 6px}
+.orb{position:relative;width:292px;height:280px}
+.orb-blob{
+  position:absolute;inset:0;
+  border-radius:44% 56% 58% 42% / 52% 46% 54% 48%;
+  background:
+    radial-gradient(circle at 30% 26%, rgba(126,231,255,.18), transparent 58%),
+    radial-gradient(circle at 72% 78%, rgba(80,190,235,.12), transparent 55%),
+    #04080b;
+  box-shadow:0 0 110px rgba(92,214,255,.20), inset 0 0 70px rgba(92,214,255,.13);
+  animation:blob 16s ease-in-out infinite alternate;
+}
+.orb-blob::before{
+  content:'';position:absolute;inset:-3px;border-radius:inherit;padding:3px;
+  background:linear-gradient(140deg, rgba(150,238,255,.95), rgba(70,170,210,.20) 45%, rgba(150,238,255,.5));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  filter:blur(1.4px);
+}
+.orb-blob::after{
+  content:'';position:absolute;inset:8%;border-radius:inherit;opacity:.9;
+  background-image:
+    radial-gradient(1.5px 1.5px at 18% 30%, #cdf3ff 60%, transparent 61%),
+    radial-gradient(1px 1px at 32% 18%, #9adfF5 60%, transparent 61%),
+    radial-gradient(1.6px 1.6px at 78% 24%, #cdf3ff 60%, transparent 61%),
+    radial-gradient(1px 1px at 66% 12%, #7fcfe8 60%, transparent 61%),
+    radial-gradient(1.4px 1.4px at 85% 55%, #bdeeff 60%, transparent 61%),
+    radial-gradient(1px 1px at 74% 80%, #9adff5 60%, transparent 61%),
+    radial-gradient(1.6px 1.6px at 40% 86%, #cdf3ff 60%, transparent 61%),
+    radial-gradient(1px 1px at 22% 70%, #7fcfe8 60%, transparent 61%),
+    radial-gradient(1.3px 1.3px at 12% 50%, #bdeeff 60%, transparent 61%),
+    radial-gradient(1px 1px at 55% 8%, #cdf3ff 60%, transparent 61%),
+    radial-gradient(1.2px 1.2px at 90% 38%, #9adff5 60%, transparent 61%),
+    radial-gradient(1px 1px at 48% 60%, rgba(205,243,255,.8) 60%, transparent 61%);
+}
+@keyframes blob{
+  0%{border-radius:44% 56% 58% 42% / 52% 46% 54% 48%}
+  50%{border-radius:55% 45% 46% 54% / 46% 56% 45% 55%}
+  100%{border-radius:48% 52% 55% 45% / 56% 44% 57% 43%}
+}
+.orb-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;z-index:2}
+.orb-num{font-size:58px;font-weight:800;line-height:1;letter-spacing:-1px}
+.orb-label{font-size:12px;font-weight:800;letter-spacing:4.5px;text-transform:uppercase}
+.orb-sub{font-size:19px;font-weight:600;color:var(--teal-soft)}
+.orb-sub.older{color:var(--amber)}
+.orb-sub.empty{color:var(--faint);font-size:15px}
+
+/* ---------- Info banner ---------- */
+.banner{
+  display:flex;gap:14px;align-items:flex-start;
+  background:linear-gradient(180deg, rgba(60,100,150,.16), rgba(40,70,110,.10));
+  border:1px solid rgba(110,168,255,.14);
+  border-radius:14px;padding:15px 14px;margin:16px 0 4px;
+}
+.banner .ic{font-size:18px;color:var(--blue);flex:none;margin-top:1px}
+.banner p{font-size:14.5px;line-height:1.45;color:#9fc2f2;flex:1}
+.banner .x{color:#7f96b5;font-size:18px;cursor:pointer;flex:none;padding:0 2px}
+
+/* ---------- Pace of aging gauge ---------- */
+.gauge-top{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--dim);margin-bottom:2px}
+.gauge-top .end{display:flex;align-items:center;gap:7px;font-weight:600}
+.dot-o{width:15px;height:15px;border-radius:50%;border:2.5px solid var(--faint);display:inline-block}
+.gauge-val{text-align:center;font-size:34px;font-weight:800;margin:2px 0 8px}
+.gauge-val small{font-size:22px;font-weight:700}
+.ticks{display:flex;justify-content:space-between;align-items:flex-end;height:44px;margin:0 2px}
+.ticks i{width:2px;height:30px;background:#39434c;border-radius:2px;flex:none}
+.ticks i.on{background:#eef4f7;height:40px}
+.ticks i.near{background:#8fa4b2;height:34px}
+.gauge-scale{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);font-weight:600;margin-top:8px}
+.btn-wide{
+  display:block;width:100%;margin-top:16px;padding:16px;border:none;border-radius:12px;
+  background:#232a31;color:var(--txt);font-size:13.5px;font-weight:800;letter-spacing:2.5px;
+  text-transform:uppercase;cursor:pointer;font-family:inherit;
+}
+.btn-wide:active{background:#2c343c}
+.btn-wide.accent{background:linear-gradient(135deg,#0e5666,#0b3d4a);color:#aef0fb}
+
+/* ---------- Metric grid ---------- */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mcard{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:14px 14px 10px;cursor:pointer;transition:transform .08s;
+}
+.mcard:active{transform:scale(.98)}
+.mcard .t{font-size:10.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.mcard .v{font-size:27px;font-weight:800;line-height:1}
+.mcard .v small{font-size:13px;font-weight:600;color:var(--dim);margin-left:3px;letter-spacing:0}
+.mcard .trend{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;margin-top:6px;color:var(--faint)}
+.mcard .trend.up{color:var(--green)}
+.mcard .trend.down{color:var(--red)}
+.mcard .trend.warn{color:var(--amber)}
+.mcard svg.spark{width:100%;height:34px;margin-top:8px;display:block}
+
+/* ---------- Rings ---------- */
+.rings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.ringcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;align-items:center;gap:14px}
+.ring{position:relative;width:64px;height:64px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .rv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800}
+.ringcard .meta .t{font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim)}
+.ringcard .meta .s{font-size:12.5px;color:var(--faint);margin-top:4px;font-weight:600}
+
+/* ---------- Forms (check-in) ---------- */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:2px}
+.field label{display:block;font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.field input[type=number],.field input[type=time],.field input[type=date],.field input[type=text],.field input[type=password],.field textarea,.field select{
+  width:100%;padding:13px 12px;border-radius:11px;border:1px solid var(--line);
+  background:var(--bg2);color:var(--txt);font-size:16px;font-family:inherit;outline:none;
+  -moz-appearance:textfield;
+}
+.field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none}
+.field input:focus,.field textarea:focus{border-color:rgba(111,227,242,.45)}
+.field textarea{min-height:84px;resize:vertical;line-height:1.45}
+.field input::placeholder,.field textarea::placeholder{color:#46525c}
+.unit-in{position:relative}
+.unit-in span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--faint);font-weight:700}
+.date-row{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.date-row input{flex:1}
+.date-row .today-btn{padding:13px 16px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--teal);font-weight:800;font-size:13px;letter-spacing:1px;cursor:pointer;font-family:inherit}
+.sleep-dur{font-size:13px;color:var(--teal-soft);font-weight:700;margin-top:10px;letter-spacing:.5px}
+
+/* sliders */
+.srow{margin-bottom:16px}
+.srow .top{display:flex;justify-content:space-between;margin-bottom:8px}
+.srow .top label{font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim)}
+.srow .top output{font-size:13px;font-weight:800;color:var(--teal)}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:#2a323a;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#eef4f7;border:none;box-shadow:0 0 0 4px rgba(111,227,242,.18);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#eef4f7;border:none;cursor:pointer}
+
+/* habit chips */
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);
+  font-size:14px;font-weight:700;color:var(--dim);cursor:pointer;user-select:none;
+}
+.chip .mark{width:22px;height:22px;border-radius:50%;border:2px solid #39434c;display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;flex:none}
+.chip.on{border-color:rgba(18,223,125,.4);color:var(--txt);background:rgba(18,223,125,.07)}
+.chip.on .mark{background:var(--green);border-color:var(--green);color:#04310f}
+
+/* ---------- To-do ---------- */
+.lvlcard{display:flex;align-items:center;gap:16px}
+.lvl-badge{
+  width:58px;height:58px;border-radius:16px;flex:none;
+  background:linear-gradient(135deg,#0e5666,#0b3d4a);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#aef0fb;font-weight:800;
+}
+.lvl-badge .n{font-size:20px;line-height:1}
+.lvl-badge .l{font-size:8.5px;letter-spacing:1.5px}
+.lvl-meta{flex:1}
+.lvl-meta .name{font-size:16px;font-weight:800}
+.lvl-meta .xp{font-size:12.5px;color:var(--dim);font-weight:600;margin-top:3px}
+.xpbar{height:7px;border-radius:4px;background:#242c33;margin-top:9px;overflow:hidden}
+.xpbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#3fd6ea,#12df7d);transition:width .4s}
+.add-row{display:flex;gap:9px;margin-bottom:14px}
+.add-row input{flex:1;padding:14px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px;font-family:inherit;outline:none}
+.add-row input:focus{border-color:rgba(111,227,242,.45)}
+.add-row select{padding:0 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--teal);font-weight:700;font-size:13px;font-family:inherit;outline:none}
+.add-row button{width:52px;border-radius:12px;border:none;background:linear-gradient(135deg,#12b8d4,#0e7d92);color:#03181d;font-size:24px;font-weight:800;cursor:pointer}
+.todo{
+  display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:14px;margin-bottom:9px;
+}
+.todo .chk{
+  width:26px;height:26px;border-radius:50%;border:2px solid #39434c;flex:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;color:transparent;font-size:13px;font-weight:800;
+}
+.todo.done .chk{background:var(--green);border-color:var(--green);color:#04310f}
+.todo .body{flex:1;min-width:0}
+.todo .title{font-size:15px;font-weight:600;word-wrap:break-word}
+.todo.done .title{color:var(--faint);text-decoration:line-through}
+.todo .sub{font-size:11px;color:var(--faint);font-weight:700;letter-spacing:.6px;margin-top:3px;text-transform:uppercase}
+.todo .del{color:#4a565f;font-size:20px;cursor:pointer;padding:2px 6px;flex:none}
+.xp-tag{font-size:10.5px;font-weight:800;letter-spacing:.5px;padding:4px 8px;border-radius:7px;flex:none}
+.xp-easy{background:rgba(111,227,242,.12);color:var(--teal)}
+.xp-med{background:rgba(110,168,255,.14);color:var(--blue)}
+.xp-hard{background:rgba(255,181,71,.14);color:var(--amber)}
+.xp-epic{background:rgba(255,93,93,.14);color:var(--red)}
+.empty-note{text-align:center;color:var(--faint);font-size:14px;padding:26px 10px;line-height:1.5}
+
+/* ---------- Trends ---------- */
+.chip-scroll{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.chip-scroll::-webkit-scrollbar{display:none}
+.tchip{
+  flex:none;padding:9px 14px;border-radius:20px;border:1px solid var(--line);
+  background:var(--card);color:var(--dim);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.tchip.on{background:#12414d;border-color:rgba(111,227,242,.4);color:var(--teal)}
+.stat3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.stat3 .s{background:var(--bg2);border-radius:12px;padding:12px;text-align:center}
+.stat3 .s .k{font-size:9.5px;font-weight:800;letter-spacing:1.5px;color:var(--faint);text-transform:uppercase}
+.stat3 .s .v{font-size:18px;font-weight:800;margin-top:4px}
+#chart-wrap svg{width:100%;height:200px;display:block}
+.hm{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:4px;margin-top:6px}
+.hm i{width:100%;aspect-ratio:1;border-radius:3.5px;background:#1a2229}
+.hm i.today{outline:1.5px solid rgba(238,244,247,.7);outline-offset:1px}
+
+/* ---------- Bottom nav ---------- */
+nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:50;
+  display:flex;justify-content:center;
+  padding:0 14px calc(10px + env(safe-area-inset-bottom));
+  pointer-events:none;
+}
+.nav-inner{
+  pointer-events:auto;
+  display:flex;width:100%;max-width:530px;
+  background:rgba(18,24,30,.94);border:1px solid var(--line);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-radius:22px;padding:9px 6px;
+  box-shadow:0 10px 40px rgba(0,0,0,.5);
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:7px 0;border:none;background:none;color:#66727d;cursor:pointer;font-family:inherit;
+}
+.nav-item svg{width:23px;height:23px}
+.nav-item span{font-size:10.5px;font-weight:700;letter-spacing:.3px}
+.nav-item.on{color:#fff}
+.nav-item.on svg{filter:drop-shadow(0 0 6px rgba(111,227,242,.5))}
+
+/* ---------- Views ---------- */
+.view{display:none;animation:fadein .18s ease}
+.view.on{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- Modal ---------- */
+.modal-bg{
+  position:fixed;inset:0;z-index:90;background:rgba(2,4,6,.72);
+  display:none;align-items:flex-end;justify-content:center;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.modal-bg.on{display:flex}
+.modal{
+  width:100%;max-width:560px;max-height:88vh;overflow-y:auto;
+  background:var(--bg2);border:1px solid var(--line);border-radius:24px 24px 0 0;
+  padding:22px 18px calc(26px + env(safe-area-inset-bottom));
+}
+.modal h3{font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.modal h3 .close{font-size:22px;color:var(--faint);cursor:pointer;font-weight:400}
+.modal .hint{font-size:13px;color:var(--dim);line-height:1.55;margin:10px 0 14px}
+.modal .hint a{color:var(--teal)}
+.sync-status{font-size:13px;font-weight:600;color:var(--dim);margin-top:12px;line-height:1.5}
+.sync-status b{color:var(--green);font-weight:700}
+.btn-row{display:flex;gap:10px;margin-top:12px}
+.btn-row .btn-wide{margin-top:0}
+.btn-danger{background:rgba(255,93,93,.12)!important;color:var(--red)!important}
+.divider{height:1px;background:var(--line);margin:20px 0}
+
+/* toast */
+#toast{
+  position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);
+  background:#183b34;color:#5ff0b0;border:1px solid rgba(18,223,125,.3);
+  padding:11px 22px;border-radius:24px;font-size:13.5px;font-weight:700;letter-spacing:.4px;
+  opacity:0;pointer-events:none;transition:all .25s;z-index:99;white-space:nowrap;
+}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.err{background:#3b1818;color:#ff9d9d;border-color:rgba(255,93,93,.35)}
+
+.mt0{margin-top:0}.mt8{margin-top:8px}.mt16{margin-top:16px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div id="page-title">Health</div>
+    <button id="btn-settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h.09a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
+    </button>
+  </header>
+
+  <!-- ================= HEALTH ================= -->
+  <section id="view-health" class="view on">
+    <div class="orb-wrap">
+      <div class="orb">
+        <div class="orb-blob"></div>
+        <div class="orb-content">
+          <div class="orb-num" id="orb-age">—</div>
+          <div class="orb-label">Whoop Age</div>
+          <div class="orb-sub empty" id="orb-delta">Log a check-in to start</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="calib-banner" class="banner" style="display:none">
+      <span class="ic">⏳</span>
+      <p>Your baseline is calibrating, so fluctuations are normal. As HealthQuest collects more days, trends will stabilize.</p>
+      <span class="x" id="calib-x">×</span>
+    </div>
+
+    <div class="sec-label">Pace of Aging <span id="pace-pill" class="pill flat" style="display:none">—</span></div>
+    <div class="card">
+      <div class="gauge-top">
+        <span class="end"><span class="dot-o"></span> Slow</span>
+        <span class="end">Fast <span class="dot-o" style="border-color:#8fa4b2"></span></span>
+      </div>
+      <div class="gauge-val" id="pace-val">—</div>
+      <div class="ticks" id="pace-ticks"></div>
+      <div class="gauge-scale"><span>-1.0x</span><span>1.0x</span><span>3.0x</span></div>
+      <button class="btn-wide" id="btn-log-today">Log Today's Check-In</button>
+    </div>
+
+    <div class="sec-label">Recovery & Sleep</div>
+    <div class="rings">
+      <div class="ringcard">
+        <div class="ring" id="ring-recovery"></div>
+        <div class="meta"><div class="t">Recovery</div><div class="s" id="ring-recovery-s">No data</div></div>
+      </div>
+      <div class="ringcard">
+        <div class="ring" id="ring-sleep"></div>
+        <div class="meta"><div class="t">Sleep Score</div><div class="s" id="ring-sleep-s">No data</div></div>
+      </div>
+    </div>
+
+    <div class="sec-label">Health Monitor <span class="pill flat" id="hm-count"></span></div>
+    <div class="mgrid" id="metric-grid"></div>
+  </section>
+
+  <!-- ================= CHECK-IN ================= -->
+  <section id="view-checkin" class="view">
+    <div class="date-row">
+      <div class="field" style="flex:1;margin:0"><input type="date" id="ci-date"></div>
+      <button class="today-btn" id="ci-today">TODAY</button>
+    </div>
+
+    <div class="sec-label mt0">Vitals</div>
+    <div class="card">
+      <div class="fgrid">
+        <div class="field"><label>RHR</label><div class="unit-in"><input type="number" id="ci-rhr" inputmode="decimal" placeholder="55"><span>bpm</span></div></div>
+        <div class="field"><label>HRV</label><div class="unit-in"><input type="number" id="ci-hrv" inputmode="decimal" placeholder="85"><span>ms</span></div></div>
+        <div class="field"><label>Blood Oxygen</label><div class="unit-in"><input type="number" id="ci-spo2" inputmode="decimal" placeholder="97"><span>%</span></div></div>
+        <div class="field"><label>Resp Rate</label><div class="unit-in"><input type="number" id="ci-resp" inputmode="decimal" placeholder="15.5"><span>rpm</span></div></div>
+        <div class="field"><label>Skin Temp</label><div class="unit-in"><input type="number" id="ci-temp" inputmode="decimal" placeholder="34.2"><span>°C</span></div></div>
+        <div class="field"><label>Stress (0–3)</label><div class="unit-in"><input type="number" id="ci-stress" inputmode="decimal" placeholder="0.8" min="0" max="3" step="0.1"></div></div>
+        <div class="field"><label>Whoop Age</label><div class="unit-in"><input type="number" id="ci-whoopage" inputmode="decimal" placeholder="20.3" step="0.1"><span>yrs</span></div></div>
+        <div class="field"><label>Pace of Aging</label><div class="unit-in"><input type="number" id="ci-pace" inputmode="decimal" placeholder="0.6" step="0.1"><span>x</span></div></div>
+      </div>
+    </div>
+
+    <div class="sec-label">Sleep & Recovery</div>
+    <div class="card">
+      <div class="fgrid">
+        <div class="field"><label>Bed Time</label><input type="time" id="ci-sleeps"></div>
+        <div class="field"><label>Wake Time</label><input type="time" id="ci-sleepe"></div>
+        <div class="field"><label>Sleep Score</label><div class="unit-in"><input type="number" id="ci-sscore" inputmode="decimal" placeholder="83" min="0" max="100"><span>%</span></div></div>
+        <div class="field"><label>Recovery</label><div class="unit-in"><input type="number" id="ci-recovery" inputmode="decimal" placeholder="67" min="0" max="100"><span>%</span></div></div>
+      </div>
+      <div class="sleep-dur" id="ci-dur"></div>
+    </div>
+
+    <div class="sec-label">Day Ratings</div>
+    <div class="card">
+      <div class="srow"><div class="top"><label>Alertness</label><output id="o-alert">50%</output></div><input type="range" id="ci-alert" min="0" max="100" value="50"></div>
+      <div class="srow"><div class="top"><label>Mood</label><output id="o-mood">50%</output></div><input type="range" id="ci-mood" min="0" max="100" value="50"></div>
+      <div class="srow"><div class="top"><label>Soreness</label><output id="o-sore">0%</output></div><input type="range" id="ci-sore" min="0" max="100" value="0"></div>
+      <div class="srow"><div class="top"><label>Output</label><output id="o-output">50%</output></div><input type="range" id="ci-output" min="0" max="100" value="50"></div>
+      <div class="srow" style="margin-bottom:4px"><div class="top"><label>Focus</label><output id="o-focus">50%</output></div><input type="range" id="ci-focus" min="0" max="100" value="50"></div>
+    </div>
+
+    <div class="sec-label">Habits</div>
+    <div class="card">
+      <div class="chips">
+        <div class="chip" data-h="workout"><span>Workout</span><span class="mark">✓</span></div>
+        <div class="chip" data-h="mindset"><span>Mindset Work</span><span class="mark">✓</span></div>
+        <div class="chip" data-h="sups"><span>Supplements</span><span class="mark">✓</span></div>
+        <div class="chip" data-h="reading"><span>Reading</span><span class="mark">✓</span></div>
+        <div class="chip" data-h="plantt"><span>Planned Tmrw</span><span class="mark">✓</span></div>
+        <div class="chip" data-h="ontrack"><span>Stayed On Track</span><span class="mark">✓</span></div>
+      </div>
+      <div class="field mt16"><label>Meditation (minutes)</label><div class="unit-in"><input type="number" id="ci-med" inputmode="numeric" placeholder="0"><span>min</span></div></div>
+    </div>
+
+    <div class="sec-label">Audit</div>
+    <div class="card">
+      <div class="field"><label>Notes on how the day went</label><textarea id="ci-notes" placeholder="Wins, losses, energy, what happened..."></textarea></div>
+      <div class="field mt16"><label>What to improve for tomorrow</label><textarea id="ci-improve" placeholder="One or two concrete fixes..."></textarea></div>
+    </div>
+
+    <button class="btn-wide accent" id="btn-save-ci" style="margin-bottom:8px">Save Check-In</button>
+  </section>
+
+  <!-- ================= TO-DO ================= -->
+  <section id="view-todo" class="view">
+    <div class="card lvlcard">
+      <div class="lvl-badge"><span class="n" id="lvl-num">1</span><span class="l">LVL</span></div>
+      <div class="lvl-meta">
+        <div class="name" id="lvl-name">Novice</div>
+        <div class="xp" id="lvl-xp">0 total XP · 0 / 100 to next level</div>
+        <div class="xpbar"><i id="lvl-bar" style="width:0%"></i></div>
+      </div>
+    </div>
+
+    <div class="add-row">
+      <input type="text" id="todo-in" placeholder="Add a house task..." maxlength="120">
+      <select id="todo-diff">
+        <option value="10">Easy · 10</option>
+        <option value="25" selected>Med · 25</option>
+        <option value="50">Hard · 50</option>
+        <option value="100">Epic · 100</option>
+      </select>
+      <button id="todo-add">+</button>
+    </div>
+
+    <div class="sec-label mt0">Open <span class="pill flat" id="todo-open-n">0</span></div>
+    <div id="todo-list-open"></div>
+    <div class="sec-label">Done <span class="pill good" id="todo-done-n">0</span></div>
+    <div id="todo-list-done"></div>
+    <button class="btn-wide" id="todo-clear" style="display:none">Archive Completed (Keep XP)</button>
+  </section>
+
+  <!-- ================= TRENDS ================= -->
+  <section id="view-trends" class="view">
+    <div class="chip-scroll" id="trend-chips"></div>
+    <div class="card">
+      <div id="chart-wrap"></div>
+      <div class="stat3">
+        <div class="s"><div class="k">Min</div><div class="v" id="st-min">—</div></div>
+        <div class="s"><div class="k">Avg</div><div class="v" id="st-avg">—</div></div>
+        <div class="s"><div class="k">Max</div><div class="v" id="st-max">—</div></div>
+      </div>
+    </div>
+    <div class="sec-label">Consistency <span class="pill flat" id="hm-streak">0 day streak</span></div>
+    <div class="card"><div class="hm" id="heatmap"></div></div>
+  </section>
+
+  <nav>
+    <div class="nav-inner">
+      <button class="nav-item on" data-view="health">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/><path d="M7 12h3l1.5-3 2 5L15 12h2"/></svg>
+        <span>Health</span>
+      </button>
+      <button class="nav-item" data-view="checkin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 3.5V6h6V3.5"/><path d="m8.5 13 2.5 2.5 4.5-5"/></svg>
+        <span>Check-In</span>
+      </button>
+      <button class="nav-item" data-view="todo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/><path d="m9.5 14.5 2 2 3.5-4"/></svg>
+        <span>House</span>
+      </button>
+      <button class="nav-item" data-view="trends">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="m7 14 4-5 3.5 3L19 6"/></svg>
+        <span>Trends</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- ================= SETTINGS MODAL ================= -->
+<div class="modal-bg" id="modal-settings">
+  <div class="modal">
+    <h3>Settings <span class="close" data-close="modal-settings">×</span></h3>
+
+    <div class="field"><label>Birthdate (for Whoop Age delta)</label><input type="date" id="set-bday"></div>
+
+    <div class="divider"></div>
+    <h3 style="margin-bottom:4px">☁ Cloud Sync</h3>
+    <p class="hint">Paste a GitHub token to sync phone & PC — data lives in a private Gist on your own account, same as WorkQuest. <a href="https://github.com/settings/tokens/new?scopes=gist&description=HealthQuest" target="_blank" rel="noopener">Create a token</a> (scope: <b>gist</b>), paste once per device.</p>
+    <div class="field"><label>GitHub access token</label><input type="password" id="set-token" placeholder="ghp_..." autocomplete="off"></div>
+    <div class="btn-row">
+      <button class="btn-wide accent" id="btn-connect">Connect & Sync</button>
+      <button class="btn-wide" id="btn-syncnow" style="display:none">Sync Now</button>
+    </div>
+    <button class="btn-wide btn-danger" id="btn-disconnect" style="display:none">Disconnect This Device</button>
+    <div class="sync-status" id="sync-status">Status: not connected.</div>
+
+    <div class="divider"></div>
+    <div class="btn-row">
+      <button class="btn-wide" id="btn-backup">⬇ Backup (.json)</button>
+      <button class="btn-wide" id="btn-restore">⬆ Restore</button>
+    </div>
+    <input type="file" id="restore-file" accept=".json,application/json" style="display:none">
+    <button class="btn-wide btn-danger" id="btn-reset">Reset Everything</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script>
+'use strict';
+/* ============================================================
+   HealthQuest — health, habits & house. Single-file app.
+   Data: localStorage + optional private GitHub Gist sync.
+   ============================================================ */
+const LS_DATA = 'healthquest_v1';
+const LS_AUTH = 'healthquest_auth';
+const GIST_FILE = 'healthquest-data.json';
+const $ = id => document.getElementById(id);
+
+/* ---------- State ---------- */
+let state = {
+  v: 1,
+  profile: { birthdate: '', updatedAt: 0 },
+  entries: {},          // 'YYYY-MM-DD' -> entry
+  todos: [],            // {id,title,xp,done,doneAt,createdAt,updatedAt,deleted}
+  archivedXp: 0,
+  misc: { calibDismissed: false }
+};
+let auth = { token: '', gistId: '', lastSync: 0 };
+
+function loadLocal(){
+  try{ const d = JSON.parse(localStorage.getItem(LS_DATA)); if(d && d.entries) state = Object.assign(state, d); }catch(e){}
+  try{ const a = JSON.parse(localStorage.getItem(LS_AUTH)); if(a && a.token) auth = a; }catch(e){}
+}
+function saveLocal(){
+  localStorage.setItem(LS_DATA, JSON.stringify(state));
+  scheduleSync();
+}
+function saveAuth(){ localStorage.setItem(LS_AUTH, JSON.stringify(auth)); }
+
+/* ---------- Utils ---------- */
+const pad = n => String(n).padStart(2,'0');
+function todayKey(){ const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function keyToDate(k){ const p=k.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+function fmt(v, dec=1){ if(v==null || isNaN(v)) return '—'; const n=+v; return (dec===0||Number.isInteger(n)&&dec<2) ? String(Math.round(n*10)/10) : n.toFixed(dec).replace(/\.0$/,''); }
+function num(el){ const v = $(el).value.trim(); return v==='' ? null : parseFloat(v); }
+function toast(msg, err){ const t=$('toast'); t.textContent=msg; t.className='on'+(err?' err':''); clearTimeout(t._h); t._h=setTimeout(()=>t.className='',2200); }
+function sortedKeys(){ return Object.keys(state.entries).sort(); }
+function lastVal(field){
+  const ks = sortedKeys();
+  for(let i=ks.length-1;i>=0;i--){ const v = state.entries[ks[i]][field]; if(v!=null && v!=='') return {val:+v, date:ks[i]}; }
+  return null;
+}
+function seriesOf(field, limit){
+  const out=[];
+  for(const k of sortedKeys()){ const v=state.entries[k][field]; if(v!=null && v!=='') out.push({date:k, val:+v}); }
+  return limit ? out.slice(-limit) : out;
+}
+function avg(arr){ return arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : null; }
+function sleepDurMin(s,e){
+  if(!s||!e) return null;
+  const [sh,sm]=s.split(':').map(Number), [eh,em]=e.split(':').map(Number);
+  let d = (eh*60+em)-(sh*60+sm); if(d<=0) d+=1440; return d;
+}
+function durTxt(min){ if(min==null) return null; return Math.floor(min/60)+'h '+Math.round(min%60)+'m'; }
+function chronoAge(onDateKey){
+  if(!state.profile.birthdate) return null;
+  const b = new Date(state.profile.birthdate+'T00:00:00');
+  const d = onDateKey ? keyToDate(onDateKey) : new Date();
+  return (d - b) / (365.2425*24*3600*1000);
+}
+
+/* ---------- Metric definitions ---------- */
+/* dir: +1 higher=better, -1 lower=better, 0 neutral(deviation warns) */
+const METRICS = [
+  {f:'rhr',     name:'Resting HR',   unit:'bpm', dir:-1, th:1,   dec:0},
+  {f:'hrv',     name:'HRV',          unit:'ms',  dir:+1, th:3,   dec:0},
+  {f:'spo2',    name:'Blood Oxygen', unit:'%',   dir:+1, th:0.5, dec:1},
+  {f:'resp',    name:'Resp Rate',    unit:'rpm', dir:-1, th:0.4, dec:1},
+  {f:'temp',    name:'Skin Temp',    unit:'°C',  dir:0,  th:0.3, dec:1},
+  {f:'stress',  name:'Stress',       unit:'',    dir:-1, th:0.2, dec:1}
+];
+const TREND_METRICS = METRICS.concat([
+  {f:'recovery', name:'Recovery',    unit:'%',  dir:+1, dec:0},
+  {f:'sscore',   name:'Sleep Score', unit:'%',  dir:+1, dec:0},
+  {f:'sleepdur', name:'Sleep (h)',   unit:'h',  dir:+1, dec:1},
+  {f:'whoopage', name:'Whoop Age',   unit:'',   dir:-1, dec:1},
+  {f:'pace',     name:'Pace of Aging',unit:'x', dir:-1, dec:1},
+  {f:'mood',     name:'Mood',        unit:'%',  dir:+1, dec:0},
+  {f:'alert',    name:'Alertness',   unit:'%',  dir:+1, dec:0},
+  {f:'focus',    name:'Focus',       unit:'%',  dir:+1, dec:0},
+  {f:'output',   name:'Output',      unit:'%',  dir:+1, dec:0}
+]);
+
+/* ---------- Sparkline SVG ---------- */
+function sparkSVG(vals, color){
+  if(vals.length<2) return '<svg class="spark"></svg>';
+  const w=110, h=34, min=Math.min(...vals), max=Math.max(...vals), r=(max-min)||1;
+  const pts = vals.map((v,i)=>[(i/(vals.length-1))*w, h-3-((v-min)/r)*(h-8)]);
+  const path = pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  const last = pts[pts.length-1];
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <path d="${path}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="2.6" fill="${color}"/></svg>`;
+}
+
+/* ---------- Ring SVG ---------- */
+function ringSVG(container, pct, color){
+  const el = $(container); const r=26, c=2*Math.PI*r;
+  if(pct==null){ el.innerHTML = `<svg width="64" height="64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="#242c33" stroke-width="7"/></svg><div class="rv" style="color:#5d6a75">—</div>`; return; }
+  const off = c*(1-Math.min(pct,100)/100);
+  el.innerHTML = `<svg width="64" height="64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="#242c33" stroke-width="7"/>
+    <circle cx="32" cy="32" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}"/></svg>
+    <div class="rv" style="color:${color}">${Math.round(pct)}%</div>`;
+}
+function recoveryColor(p){ return p==null?'#5d6a75' : p>=67?'#12df7d' : p>=34?'#ffb547' : '#ff5d5d'; }
+
+/* ---------- Health view ---------- */
+function renderHealth(){
+  const entryCount = sortedKeys().length;
+
+  /* Orb */
+  const wa = lastVal('whoopage');
+  if(wa){
+    $('orb-age').textContent = fmt(wa.val,1);
+    const ca = chronoAge(wa.date);
+    const sub = $('orb-delta');
+    if(ca!=null){
+      const delta = ca - wa.val;
+      if(Math.abs(delta) < 0.05){ sub.textContent='right on your age'; sub.className='orb-sub'; }
+      else if(delta > 0){ sub.textContent = fmt(delta,1)+' years younger'; sub.className='orb-sub'; }
+      else { sub.textContent = fmt(-delta,1)+' years older'; sub.className='orb-sub older'; }
+    } else {
+      sub.textContent = 'set birthdate in settings'; sub.className='orb-sub empty';
+    }
+  } else {
+    $('orb-age').textContent='—';
+    $('orb-delta').textContent='Log a check-in to start'; $('orb-delta').className='orb-sub empty';
+  }
+
+  /* Calibration banner */
+  $('calib-banner').style.display = (entryCount>0 && entryCount<7 && !state.misc.calibDismissed) ? 'flex' : 'none';
+
+  /* Pace gauge */
+  const pv = lastVal('pace');
+  const ticksEl = $('pace-ticks');
+  const N = 64;
+  let html='';
+  const idx = pv ? Math.round(((Math.max(-1,Math.min(3,pv.val)))+1)/4*(N-1)) : -99;
+  for(let i=0;i<N;i++){
+    const cls = i===idx ? 'on' : (Math.abs(i-idx)<=2 ? 'near' : '');
+    html += `<i class="${cls}"></i>`;
+  }
+  ticksEl.innerHTML = html;
+  $('pace-val').innerHTML = pv ? fmt(pv.val,1)+'<small>x</small>' : '—';
+
+  /* Pace pill: last 7 vs previous 7 */
+  const ps = seriesOf('pace');
+  const pill = $('pace-pill');
+  if(ps.length>=2){
+    const a = avg(ps.slice(-7).map(p=>p.val));
+    const b = avg(ps.slice(-14,-7).map(p=>p.val)) ?? avg(ps.slice(0,-1).map(p=>p.val));
+    pill.style.display='inline-block';
+    if(b==null || Math.abs(a-b)<0.05){ pill.className='pill flat'; pill.textContent='— steady'; }
+    else if(a<b){ pill.className='pill good'; pill.textContent='▼ slower vs. last week'; }
+    else { pill.className='pill bad'; pill.textContent='▲ faster vs. last week'; }
+  } else pill.style.display='none';
+
+  /* Log today button */
+  $('btn-log-today').textContent = state.entries[todayKey()] ? "Edit Today's Check-In" : "Log Today's Check-In";
+
+  /* Rings */
+  const rec = lastVal('recovery'), ss = lastVal('sscore');
+  ringSVG('ring-recovery', rec?rec.val:null, recoveryColor(rec?rec.val:null));
+  $('ring-recovery-s').textContent = rec ? relDay(rec.date) : 'No data';
+  ringSVG('ring-sleep', ss?ss.val:null, '#6fe3f2');
+  $('ring-sleep-s').textContent = ss ? relDay(ss.date) : 'No data';
+
+  /* Metric cards */
+  $('hm-count').textContent = entryCount + (entryCount===1?' day logged':' days logged');
+  const grid = $('metric-grid');
+  grid.innerHTML = METRICS.map(m=>{
+    const s = seriesOf(m.f, 14);
+    const last = s.length ? s[s.length-1] : null;
+    let trendHtml = '<span>no data yet</span>', sparkColor = '#3d4a55';
+    if(last){
+      sparkColor = '#6fe3f2';
+      const prev = s.slice(0,-1).slice(-7).map(p=>p.val);
+      const base = avg(prev);
+      if(base!=null){
+        const diff = last.val - base;
+        if(Math.abs(diff) < m.th){ trendHtml = '<span>— steady</span>'; }
+        else{
+          const arrow = diff>0 ? '▲' : '▼';
+          if(m.dir===0){ trendHtml = `<span class="warn">${arrow} ${fmt(Math.abs(diff),1)} vs baseline</span>`; }
+          else{
+            const good = (diff*m.dir)>0;
+            trendHtml = `<span class="${good?'up':'down'}">${arrow} ${fmt(Math.abs(diff),m.dec)} vs 7d avg</span>`;
+          }
+        }
+      } else trendHtml = '<span>building baseline</span>';
+    }
+    let vTxt = last ? fmt(last.val, m.dec) : '—';
+    if(m.f==='stress' && last){ vTxt = fmt(last.val,1); }
+    return `<div class="mcard" data-metric="${m.f}">
+      <div class="t">${m.name}</div>
+      <div class="v">${vTxt}<small>${m.unit}</small></div>
+      <div class="trend">${trendHtml}</div>
+      ${sparkSVG(s.map(p=>p.val), sparkColor)}
+    </div>`;
+  }).join('');
+  grid.querySelectorAll('.mcard').forEach(c=>{
+    c.onclick = ()=>{ trendField = c.dataset.metric; switchView('trends'); };
+  });
+}
+function relDay(k){
+  const t = todayKey();
+  if(k===t) return 'Today';
+  const diff = Math.round((keyToDate(t)-keyToDate(k))/86400000);
+  return diff===1 ? 'Yesterday' : diff+' days ago';
+}
+
+/* ============================================================
+   CHECK-IN
+   ============================================================ */
+const HABITS = ['workout','mindset','sups','reading','plantt','ontrack'];
+const SLIDERS = [['ci-alert','o-alert'],['ci-mood','o-mood'],['ci-sore','o-sore'],['ci-output','o-output'],['ci-focus','o-focus']];
+
+function initCheckin(){
+  $('ci-date').value = todayKey();
+  $('ci-today').onclick = ()=>{ $('ci-date').value = todayKey(); loadEntryToForm(); };
+  $('ci-date').onchange = loadEntryToForm;
+  SLIDERS.forEach(([s,o])=>{ $(s).oninput = ()=>{ $(o).textContent = $(s).value+'%'; }; });
+  document.querySelectorAll('.chip').forEach(ch=>{ ch.onclick = ()=> ch.classList.toggle('on'); });
+  const durUpd = ()=>{
+    const d = sleepDurMin($('ci-sleeps').value, $('ci-sleepe').value);
+    $('ci-dur').textContent = d!=null ? '⏱ Sleep duration: '+durTxt(d) : '';
+  };
+  $('ci-sleeps').onchange = durUpd; $('ci-sleepe').onchange = durUpd;
+  $('btn-save-ci').onclick = saveCheckin;
+  loadEntryToForm();
+}
+
+function loadEntryToForm(){
+  const e = state.entries[$('ci-date').value] || {};
+  const set = (id,v)=>{ $(id).value = (v==null?'':v); };
+  set('ci-rhr',e.rhr); set('ci-hrv',e.hrv); set('ci-spo2',e.spo2); set('ci-resp',e.resp);
+  set('ci-temp',e.temp); set('ci-stress',e.stress); set('ci-whoopage',e.whoopage); set('ci-pace',e.pace);
+  set('ci-sleeps',e.sleeps||''); set('ci-sleepe',e.sleepe||'');
+  set('ci-sscore',e.sscore); set('ci-recovery',e.recovery); set('ci-med',e.med);
+  set('ci-notes',e.notes||''); set('ci-improve',e.improve||'');
+  SLIDERS.forEach(([s,o])=>{
+    const f = s.replace('ci-','');
+    const v = e[f]!=null ? e[f] : (f==='sore'?0:50);
+    $(s).value = v; $(o).textContent = v+'%';
+  });
+  document.querySelectorAll('.chip').forEach(ch=> ch.classList.toggle('on', !!e[ch.dataset.h]));
+  const d = sleepDurMin(e.sleeps, e.sleepe);
+  $('ci-dur').textContent = d!=null ? '⏱ Sleep duration: '+durTxt(d) : '';
+}
+
+function saveCheckin(){
+  const key = $('ci-date').value;
+  if(!key){ toast('Pick a date', true); return; }
+  const e = state.entries[key] || {};
+  e.date = key;
+  e.rhr=num('ci-rhr'); e.hrv=num('ci-hrv'); e.spo2=num('ci-spo2'); e.resp=num('ci-resp');
+  e.temp=num('ci-temp'); e.stress=num('ci-stress'); e.whoopage=num('ci-whoopage'); e.pace=num('ci-pace');
+  e.sleeps=$('ci-sleeps').value||null; e.sleepe=$('ci-sleepe').value||null;
+  const d = sleepDurMin(e.sleeps,e.sleepe); e.sleepdur = d!=null ? +(d/60).toFixed(2) : null;
+  e.sscore=num('ci-sscore'); e.recovery=num('ci-recovery'); e.med=num('ci-med');
+  SLIDERS.forEach(([s])=>{ e[s.replace('ci-','')] = +$(s).value; });
+  HABITS.forEach(h=>{ e[h] = document.querySelector(`.chip[data-h="${h}"]`).classList.contains('on'); });
+  e.notes=$('ci-notes').value.trim(); e.improve=$('ci-improve').value.trim();
+  e.updatedAt = Date.now();
+  state.entries[key] = e;
+  saveLocal();
+  toast('Check-in saved ✓');
+  renderHealth(); renderTrends();
+}
+
+/* ============================================================
+   TO-DO (House)
+   ============================================================ */
+const LVL_NAMES = ['Novice','Apprentice','Grinder','Operator','Builder','Machine','Closer','Elite','Titan','Legend'];
+function xpTotal(){
+  return state.archivedXp + state.todos.filter(t=>t.done && !t.deleted).reduce((a,t)=>a+t.xp,0);
+}
+function levelInfo(){
+  let xp = xpTotal(), lvl = 1;
+  while(xp >= lvl*100){ xp -= lvl*100; lvl++; }
+  return {lvl, into:xp, need:lvl*100, total:xpTotal()};
+}
+function diffName(xp){ return xp>=100?['Epic','xp-epic']: xp>=50?['Hard','xp-hard']: xp>=25?['Med','xp-med']:['Easy','xp-easy']; }
+
+function renderTodo(){
+  const li = levelInfo();
+  $('lvl-num').textContent = li.lvl;
+  $('lvl-name').textContent = LVL_NAMES[Math.min(li.lvl-1, LVL_NAMES.length-1)];
+  $('lvl-xp').textContent = li.total+' total XP · '+li.into+' / '+li.need+' to next level';
+  $('lvl-bar').style.width = Math.min(100, li.into/li.need*100)+'%';
+
+  const live = state.todos.filter(t=>!t.deleted);
+  const open = live.filter(t=>!t.done).sort((a,b)=>b.createdAt-a.createdAt);
+  const done = live.filter(t=>t.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
+  $('todo-open-n').textContent = open.length;
+  $('todo-done-n').textContent = done.length;
+  $('todo-clear').style.display = done.length ? 'block' : 'none';
+
+  const item = t=>{
+    const [dn,dc] = diffName(t.xp);
+    return `<div class="todo ${t.done?'done':''}" data-id="${t.id}">
+      <div class="chk">✓</div>
+      <div class="body"><div class="title"></div><div class="sub">${t.done&&t.doneAt? 'Done '+relDay(tsKey(t.doneAt)) : 'House'}</div></div>
+      <span class="xp-tag ${dc}">${dn} · ${t.xp} XP</span>
+      <span class="del">×</span>
+    </div>`;
+  };
+  $('todo-list-open').innerHTML = open.length ? open.map(item).join('') : '<div class="empty-note">Nothing open. Add a house task above ↑</div>';
+  $('todo-list-done').innerHTML = done.length ? done.map(item).join('') : '<div class="empty-note">Complete tasks to earn XP</div>';
+
+  document.querySelectorAll('.todo').forEach(el=>{
+    const t = state.todos.find(x=>x.id===el.dataset.id);
+    if(!t) return;
+    el.querySelector('.title').textContent = t.title;
+    el.querySelector('.chk').onclick = ()=>{
+      t.done = !t.done; t.doneAt = t.done?Date.now():null; t.updatedAt = Date.now();
+      saveLocal(); renderTodo();
+      if(t.done) toast('+'+t.xp+' XP ✓');
+    };
+    el.querySelector('.del').onclick = ()=>{
+      t.deleted = true; t.updatedAt = Date.now();
+      saveLocal(); renderTodo();
+    };
+  });
+}
+function tsKey(ts){ const d=new Date(ts); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+
+function initTodo(){
+  const add = ()=>{
+    const title = $('todo-in').value.trim();
+    if(!title) return;
+    state.todos.push({ id:'t'+Date.now()+Math.random().toString(36).slice(2,6), title, xp:+$('todo-diff').value, done:false, doneAt:null, createdAt:Date.now(), updatedAt:Date.now(), deleted:false });
+    $('todo-in').value='';
+    saveLocal(); renderTodo();
+  };
+  $('todo-add').onclick = add;
+  $('todo-in').addEventListener('keydown', e=>{ if(e.key==='Enter') add(); });
+  $('todo-clear').onclick = ()=>{
+    const done = state.todos.filter(t=>t.done && !t.deleted);
+    state.archivedXp += done.reduce((a,t)=>a+t.xp,0);
+    done.forEach(t=>{ t.deleted = true; t.updatedAt = Date.now(); });
+    saveLocal(); renderTodo();
+    toast('Archived — XP kept ✓');
+  };
+}
+
+/* ============================================================
+   TRENDS
+   ============================================================ */
+let trendField = 'hrv';
+function renderTrends(){
+  /* chips */
+  $('trend-chips').innerHTML = TREND_METRICS.map(m=>
+    `<button class="tchip ${m.f===trendField?'on':''}" data-f="${m.f}">${m.name}</button>`).join('');
+  document.querySelectorAll('.tchip').forEach(c=>{
+    c.onclick = ()=>{ trendField = c.dataset.f; renderTrends(); };
+  });
+
+  const m = TREND_METRICS.find(x=>x.f===trendField);
+  const s = seriesOf(trendField, 30);
+  const wrap = $('chart-wrap');
+  if(s.length<2){
+    wrap.innerHTML = '<div class="empty-note">Log at least 2 days of '+m.name+' to see the trend</div>';
+    $('st-min').textContent = $('st-avg').textContent = $('st-max').textContent = '—';
+  } else {
+    const vals = s.map(p=>p.val);
+    const min=Math.min(...vals), max=Math.max(...vals), r=(max-min)||1;
+    const W=340, H=200, P={l:34,r:10,t:14,b:24};
+    const X=i=> P.l + (i/(s.length-1))*(W-P.l-P.r);
+    const Y=v=> H-P.b - ((v-min)/r)*(H-P.t-P.b);
+    const path = vals.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+    const area = path + ` L${X(vals.length-1).toFixed(1)},${H-P.b} L${X(0).toFixed(1)},${H-P.b} Z`;
+    const dots = vals.map((v,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.4" fill="#6fe3f2"/>`).join('');
+    const gl = [max, (max+min)/2, min].map(v=>{
+      const y=Y(v).toFixed(1);
+      return `<line x1="${P.l}" y1="${y}" x2="${W-P.r}" y2="${y}" stroke="rgba(255,255,255,.05)"/>
+      <text x="${P.l-6}" y="${+y+3.5}" fill="#5d6a75" font-size="9.5" text-anchor="end" font-weight="700">${fmt(v,m.dec)}</text>`;
+    }).join('');
+    const lbl = (i)=>{ const d=keyToDate(s[i].date); return (d.getMonth()+1)+'/'+d.getDate(); };
+    wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6fe3f2" stop-opacity=".22"/><stop offset="1" stop-color="#6fe3f2" stop-opacity="0"/>
+      </linearGradient></defs>
+      ${gl}
+      <path d="${area}" fill="url(#ag)"/>
+      <path d="${path}" fill="none" stroke="#6fe3f2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      ${dots}
+      <text x="${P.l}" y="${H-7}" fill="#5d6a75" font-size="9.5" font-weight="700">${lbl(0)}</text>
+      <text x="${W-P.r}" y="${H-7}" fill="#5d6a75" font-size="9.5" text-anchor="end" font-weight="700">${lbl(s.length-1)}</text>
+    </svg>`;
+    $('st-min').textContent = fmt(min,m.dec)+(m.unit?' '+m.unit:'');
+    $('st-avg').textContent = fmt(avg(vals),m.dec)+(m.unit?' '+m.unit:'');
+    $('st-max').textContent = fmt(max,m.dec)+(m.unit?' '+m.unit:'');
+  }
+
+  /* heatmap: last 15 weeks, columns = weeks, rows = Mon-Sun */
+  const hm = $('heatmap');
+  const today = new Date(); today.setHours(0,0,0,0);
+  const dow = (today.getDay()+6)%7; // Mon=0
+  const end = new Date(today); end.setDate(end.getDate()+(6-dow)); // end of this week (Sun)
+  const cells = [];
+  const totalDays = 15*7;
+  let streak = 0, checking = true;
+  for(let i=totalDays-1;i>=0;i--){
+    const d = new Date(end); d.setDate(end.getDate()-i);
+    const k = d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+    const e = state.entries[k];
+    let score = 0;
+    if(e){
+      const keyFields=['rhr','hrv','spo2','resp','temp','stress','sscore','recovery','mood','notes'];
+      score = keyFields.filter(f=> e[f]!=null && e[f]!=='').length / keyFields.length;
+      if(score>0) score = 0.25 + score*0.75;
+    }
+    const isToday = k===todayKey();
+    const future = d>today;
+    cells.push({k, score, isToday, future});
+  }
+  /* streak: consecutive days ending today/yesterday with any entry */
+  { let d = new Date(today);
+    if(!state.entries[todayKey()]) d.setDate(d.getDate()-1);
+    while(true){
+      const k = d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+      if(state.entries[k]){ streak++; d.setDate(d.getDate()-1); } else break;
+    }
+  }
+  $('hm-streak').textContent = streak+' day streak';
+  hm.innerHTML = cells.map(c=>{
+    const bg = c.future ? 'transparent' : c.score>0 ? `rgba(111,227,242,${(0.15+c.score*0.75).toFixed(2)})` : '#1a2229';
+    return `<i title="${c.k}" class="${c.isToday?'today':''}" style="background:${bg}"></i>`;
+  }).join('');
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+const TITLES = {health:'Health', checkin:'Check-In', todo:'House', trends:'Trends'};
+function switchView(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  $('view-'+name).classList.add('on');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('on', n.dataset.view===name));
+  $('page-title').textContent = TITLES[name];
+  window.scrollTo({top:0});
+  if(name==='health') renderHealth();
+  if(name==='todo') renderTodo();
+  if(name==='trends') renderTrends();
+}
+
+/* ============================================================
+   GIST SYNC (same pattern as WorkQuest)
+   ============================================================ */
+function payload(){
+  return { v:1, app:'healthquest', profile:state.profile, entries:state.entries,
+           todos:state.todos, archivedXp:state.archivedXp, savedAt:Date.now() };
+}
+function mergeIn(remote){
+  if(!remote || typeof remote!=='object') return;
+  /* entries: newest updatedAt wins per date */
+  if(remote.entries) for(const k in remote.entries){
+    const r = remote.entries[k], l = state.entries[k];
+    if(!l || (r.updatedAt||0) > (l.updatedAt||0)) state.entries[k] = r;
+  }
+  /* todos: newest updatedAt wins per id */
+  if(Array.isArray(remote.todos)){
+    const byId = {}; state.todos.forEach(t=>byId[t.id]=t);
+    remote.todos.forEach(r=>{
+      const l = byId[r.id];
+      if(!l) state.todos.push(r);
+      else if((r.updatedAt||0) > (l.updatedAt||0)) Object.assign(l, r);
+    });
+  }
+  if(typeof remote.archivedXp==='number') state.archivedXp = Math.max(state.archivedXp, remote.archivedXp);
+  if(remote.profile && (remote.profile.updatedAt||0) > (state.profile.updatedAt||0)) state.profile = remote.profile;
+}
+async function gh(path, opts={}){
+  const res = await fetch('https://api.github.com'+path, Object.assign({
+    headers:{ 'Authorization':'token '+auth.token, 'Accept':'application/vnd.github+json', 'Content-Type':'application/json' }
+  }, opts, { headers:Object.assign({ 'Authorization':'token '+auth.token, 'Accept':'application/vnd.github+json', 'Content-Type':'application/json' }, (opts.headers||{})) }));
+  if(!res.ok) throw new Error('GitHub '+res.status);
+  return res.json();
+}
+async function pullRemote(){
+  const g = await gh('/gists/'+auth.gistId);
+  const f = g.files && g.files[GIST_FILE];
+  if(!f) return null;
+  if(f.truncated){ const r = await fetch(f.raw_url); return JSON.parse(await r.text()); }
+  try{ return JSON.parse(f.content); }catch(e){ return null; }
+}
+async function pushRemote(){
+  await gh('/gists/'+auth.gistId, { method:'PATCH',
+    body: JSON.stringify({ files:{ [GIST_FILE]: { content: JSON.stringify(payload()) } } }) });
+}
+async function connectGist(){
+  const tok = $('set-token').value.trim();
+  if(!tok){ toast('Paste a token first', true); return; }
+  auth.token = tok;
+  setSyncStatus('Connecting…');
+  try{
+    /* find existing HealthQuest gist */
+    const gists = await gh('/gists?per_page=100');
+    const found = gists.find(g=>g.files && g.files[GIST_FILE]);
+    if(found){
+      auth.gistId = found.id;
+      const remote = await pullRemote();
+      mergeIn(remote);
+      localStorage.setItem(LS_DATA, JSON.stringify(state));
+      await pushRemote();
+    } else {
+      const g = await gh('/gists', { method:'POST',
+        body: JSON.stringify({ description:'HealthQuest data (private)', public:false,
+          files:{ [GIST_FILE]: { content: JSON.stringify(payload()) } } }) });
+      auth.gistId = g.id;
+    }
+    auth.lastSync = Date.now(); saveAuth();
+    $('set-token').value='';
+    toast('Connected & synced ✓');
+    renderAll(); refreshSyncUI();
+  }catch(e){
+    auth.token=''; auth.gistId = auth.gistId||'';
+    setSyncStatus('Connection failed — check the token has the gist scope.');
+    toast('Sync failed', true);
+  }
+}
+let syncTimer=null, syncing=false;
+function scheduleSync(){ if(!auth.token || !auth.gistId) return; clearTimeout(syncTimer); syncTimer=setTimeout(()=>syncNow(true), 2500); }
+async function syncNow(silent){
+  if(!auth.token || !auth.gistId || syncing) return;
+  syncing = true;
+  if(!silent) setSyncStatus('Syncing…');
+  try{
+    const remote = await pullRemote();
+    mergeIn(remote);
+    localStorage.setItem(LS_DATA, JSON.stringify(state));
+    await pushRemote();
+    auth.lastSync = Date.now(); saveAuth();
+    if(!silent) toast('Synced ✓');
+    renderAll(); refreshSyncUI();
+  }catch(e){
+    if(!silent) toast('Sync failed', true);
+    setSyncStatus('Last sync failed — will retry on next save.');
+  }
+  syncing = false;
+}
+function setSyncStatus(t){ $('sync-status').textContent = 'Status: '+t; }
+function refreshSyncUI(){
+  const on = !!(auth.token && auth.gistId);
+  $('btn-syncnow').style.display = on?'block':'none';
+  $('btn-disconnect').style.display = on?'block':'none';
+  $('btn-connect').style.display = on?'none':'block';
+  if(on){
+    const t = auth.lastSync ? new Date(auth.lastSync).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}) : 'never';
+    $('sync-status').innerHTML = 'Status: <b>connected</b> · last sync '+t;
+  } else setSyncStatus('not connected.');
+}
+
+/* ============================================================
+   SETTINGS / BACKUP / RESTORE
+   ============================================================ */
+function initSettings(){
+  $('btn-settings').onclick = ()=>{
+    $('set-bday').value = state.profile.birthdate || '';
+    refreshSyncUI();
+    $('modal-settings').classList.add('on');
+  };
+  document.querySelectorAll('[data-close]').forEach(x=>{ x.onclick = ()=> $(x.dataset.close).classList.remove('on'); });
+  $('modal-settings').addEventListener('click', e=>{ if(e.target===$('modal-settings')) $('modal-settings').classList.remove('on'); });
+
+  $('set-bday').onchange = ()=>{
+    state.profile.birthdate = $('set-bday').value;
+    state.profile.updatedAt = Date.now();
+    saveLocal(); renderHealth(); toast('Birthdate saved ✓');
+  };
+  $('btn-connect').onclick = connectGist;
+  $('btn-syncnow').onclick = ()=>syncNow(false);
+  $('btn-disconnect').onclick = ()=>{
+    auth = {token:'', gistId:'', lastSync:0}; saveAuth();
+    refreshSyncUI(); toast('Disconnected');
+  };
+  $('btn-backup').onclick = ()=>{
+    const blob = new Blob([JSON.stringify(payload(), null, 2)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'healthquest-backup-'+todayKey()+'.json';
+    a.click(); URL.revokeObjectURL(a.href);
+  };
+  $('btn-restore').onclick = ()=> $('restore-file').click();
+  $('restore-file').onchange = e=>{
+    const f = e.target.files[0]; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = ()=>{
+      try{
+        mergeIn(JSON.parse(rd.result));
+        saveLocal(); renderAll();
+        toast('Restore merged ✓');
+      }catch(err){ toast('Invalid backup file', true); }
+      e.target.value='';
+    };
+    rd.readAsText(f);
+  };
+  $('btn-reset').onclick = ()=>{
+    if(!confirm('Delete ALL HealthQuest data on this device?')) return;
+    if(!confirm('Really sure? This cannot be undone.')) return;
+    localStorage.removeItem(LS_DATA); localStorage.removeItem(LS_AUTH);
+    location.reload();
+  };
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+function renderAll(){ renderHealth(); renderTodo(); renderTrends(); loadEntryToForm(); }
+function boot(){
+  loadLocal();
+  document.querySelectorAll('.nav-item').forEach(n=>{ n.onclick = ()=> switchView(n.dataset.view); });
+  $('btn-log-today').onclick = ()=>{ $('ci-date').value = todayKey(); loadEntryToForm(); switchView('checkin'); };
+  $('calib-x').onclick = ()=>{ state.misc.calibDismissed = true; saveLocal(); $('calib-banner').style.display='none'; };
+  initCheckin(); initTodo(); initSettings();
+  renderAll();
+  if(auth.token && auth.gistId) syncNow(true);
+}
+boot();
+</script>
+
+</body>
+</html>
