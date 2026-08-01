@@ -359,6 +359,22 @@ table.log tr.avgrow td{border-top:2px solid rgba(111,227,242,.35);background:#0e
 table.log tr.avgrow td:first-child{background:#0e2a31}
 table.log tr.click{cursor:pointer}
 table.log tr.click:active td{background:rgba(111,227,242,.06)}
+/* ---------- Time clock ---------- */
+.clockcard{text-align:center;padding:26px 18px 20px}
+.clock-status{font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--dim)}
+.clock-status.in{color:var(--green)}
+.clock-time{font-size:52px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums;margin:10px 0 2px}
+.clock-sub{font-size:13px;color:var(--faint);font-weight:600;margin-bottom:18px;min-height:16px}
+.btn-clock{display:block;width:100%;padding:17px;border:none;border-radius:13px;font-size:14px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;font-family:inherit}
+.btn-clock.out{background:linear-gradient(135deg,#0e6647,#0b4a35);color:#7df2bd}
+.btn-clock.in{background:rgba(255,93,93,.14);color:var(--red);border:1px solid rgba(255,93,93,.3)}
+.sess{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-top:1px solid var(--line);font-size:13.5px}
+.sess .t{font-weight:600}
+.sess .d{color:var(--teal);font-weight:800;font-size:12.5px}
+.sess .x{color:#4a565f;font-size:18px;cursor:pointer;padding:0 4px 0 10px}
+.manual-form{display:none;margin-top:14px}
+.manual-form.on{display:block}
+.linklike{background:none;border:none;color:var(--teal);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;padding:12px 0 0;letter-spacing:.3px}
 .mt0{margin-top:0}.mt8{margin-top:8px}.mt16{margin-top:16px}
 </style>
 </head>
@@ -525,6 +541,35 @@ table.log tr.click:active td{background:rgba(111,227,242,.06)}
     <div class="card"><div class="hm" id="heatmap"></div></div>
   </section>
 
+  <!-- ================= CLOCK ================= -->
+  <section id="view-clock" class="view">
+    <div class="card clockcard">
+      <div class="clock-status" id="clock-status">Clocked out</div>
+      <div class="clock-time" id="clock-time">00:00:00</div>
+      <div class="clock-sub" id="clock-sub"></div>
+      <button class="btn-clock out" id="btn-clock">Clock In</button>
+      <button class="linklike" id="btn-manual-toggle">+ Add time manually</button>
+      <div class="manual-form" id="manual-form">
+        <div class="fgrid">
+          <div class="field"><label>Date</label><input type="date" id="mt-date"></div>
+          <div class="field"><label>&nbsp;</label><span></span></div>
+          <div class="field"><label>Start</label><input type="time" id="mt-start"></div>
+          <div class="field"><label>End</label><input type="time" id="mt-end"></div>
+        </div>
+        <button class="btn-wide accent" id="mt-add" style="margin-top:12px">Add Time</button>
+      </div>
+    </div>
+
+    <div class="stat3" style="margin-top:0;margin-bottom:14px">
+      <div class="s"><div class="k">Today</div><div class="v" id="ck-today">0h 0m</div></div>
+      <div class="s"><div class="k">This Week</div><div class="v" id="ck-week">0h 0m</div></div>
+      <div class="s"><div class="k">This Month</div><div class="v" id="ck-month">0h 0m</div></div>
+    </div>
+
+    <div class="sec-label">Today's Sessions</div>
+    <div class="card" id="sess-list"><div class="empty-note">No time logged today yet</div></div>
+  </section>
+
   <!-- ================= LOG (spreadsheet) ================= -->
   <section id="view-log" class="view">
     <div class="logbar">
@@ -542,6 +587,10 @@ table.log tr.click:active td{background:rgba(111,227,242,.06)}
       <button class="nav-item on" data-view="health">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/><path d="M7 12h3l1.5-3 2 5L15 12h2"/></svg>
         <span>Health</span>
+      </button>
+      <button class="nav-item" data-view="clock">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <span>Clock</span>
       </button>
       <button class="nav-item" data-view="checkin">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 3.5V6h6V3.5"/><path d="m8.5 13 2.5 2.5 4.5-5"/></svg>
@@ -617,6 +666,8 @@ let auth = { token: '', gistId: '', lastSync: 0 };
 function loadLocal(){
   try{ const d = JSON.parse(localStorage.getItem(LS_DATA)); if(d && d.entries) state = Object.assign(state, d); }catch(e){}
   try{ const a = JSON.parse(localStorage.getItem(LS_AUTH)); if(a && a.token) auth = a; }catch(e){}
+  if(!state.clock) state.clock = { active:null, updatedAt:0, sessions:[] };
+  if(!Array.isArray(state.clock.sessions)) state.clock.sessions = [];
 }
 function saveLocal(){
   localStorage.setItem(LS_DATA, JSON.stringify(state));
@@ -1028,6 +1079,111 @@ function renderTrends(){
 }
 
 /* ============================================================
+   TIME CLOCK (WorkQuest-style)
+   ============================================================ */
+function fmtHMS(ms){
+  const s = Math.max(0, Math.floor(ms/1000));
+  return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);
+}
+function fmtHM(ms){
+  const m = Math.max(0, Math.round(ms/60000));
+  return Math.floor(m/60)+'h '+(m%60)+'m';
+}
+function fmtClockTime(ts){
+  return new Date(ts).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+}
+function liveSessions(){ return state.clock.sessions.filter(s=>!s.deleted); }
+function rangeTotal(from, to){
+  let t = 0;
+  liveSessions().forEach(s=>{
+    const a = Math.max(s.start, from), b = Math.min(s.end, to);
+    if(b > a) t += b - a;
+  });
+  const act = state.clock.active;
+  if(act){
+    const a = Math.max(act.start, from), b = Math.min(Date.now(), to);
+    if(b > a) t += b - a;
+  }
+  return t;
+}
+function dayBounds(d){ const a=new Date(d); a.setHours(0,0,0,0); const b=new Date(a); b.setDate(b.getDate()+1); return [a.getTime(), b.getTime()]; }
+
+function renderClock(){
+  const act = state.clock.active;
+  const st = $('clock-status'), btn = $('btn-clock');
+  if(act){
+    st.textContent = 'Clocked in'; st.className = 'clock-status in';
+    $('clock-sub').textContent = 'since '+fmtClockTime(act.start);
+    $('clock-time').textContent = fmtHMS(Date.now()-act.start);
+    btn.textContent = 'Clock Out'; btn.className = 'btn-clock in';
+  } else {
+    st.textContent = 'Clocked out'; st.className = 'clock-status';
+    $('clock-sub').textContent = '';
+    $('clock-time').textContent = '00:00:00';
+    btn.textContent = 'Clock In'; btn.className = 'btn-clock out';
+  }
+  const now = new Date();
+  const [d0,d1] = dayBounds(now);
+  $('ck-today').textContent = fmtHM(rangeTotal(d0,d1));
+  const wk = new Date(now); wk.setHours(0,0,0,0); wk.setDate(wk.getDate()-((wk.getDay()+6)%7));
+  $('ck-week').textContent = fmtHM(rangeTotal(wk.getTime(), Date.now()));
+  const mo = new Date(now.getFullYear(), now.getMonth(), 1);
+  $('ck-month').textContent = fmtHM(rangeTotal(mo.getTime(), Date.now()));
+
+  const todays = liveSessions().filter(s=>s.end>d0 && s.start<d1).sort((a,b)=>b.start-a.start);
+  $('sess-list').innerHTML = todays.length ? todays.map(s=>
+    `<div class="sess" data-id="${s.id}">
+      <span class="t">${fmtClockTime(s.start)} – ${fmtClockTime(s.end)}</span>
+      <span><span class="d">${fmtHM(s.end-s.start)}</span><span class="x">×</span></span>
+    </div>`).join('') : '<div class="empty-note">No time logged today yet</div>';
+  $('sess-list').querySelectorAll('.sess .x').forEach(x=>{
+    x.onclick = ()=>{
+      const s = state.clock.sessions.find(q=>q.id===x.closest('.sess').dataset.id);
+      if(s){ s.deleted = true; s.updatedAt = Date.now(); saveLocal(); renderClock(); }
+    };
+  });
+}
+
+function initClock(){
+  $('btn-clock').onclick = ()=>{
+    const now = Date.now();
+    if(state.clock.active){
+      const start = state.clock.active.start;
+      if(now - start >= 60000){
+        state.clock.sessions.push({ id:'c'+now+Math.random().toString(36).slice(2,6), start, end:now, updatedAt:now, deleted:false });
+        toast('Logged '+fmtHM(now-start)+' ✓');
+      } else toast('Under a minute — not logged', true);
+      state.clock.active = null;
+    } else {
+      state.clock.active = { start: now };
+      toast('Clocked in ✓');
+    }
+    state.clock.updatedAt = now;
+    saveLocal(); renderClock();
+  };
+  $('btn-manual-toggle').onclick = ()=>{
+    $('manual-form').classList.toggle('on');
+    if(!$('mt-date').value) $('mt-date').value = todayKey();
+  };
+  $('mt-add').onclick = ()=>{
+    const d = $('mt-date').value, a = $('mt-start').value, b = $('mt-end').value;
+    if(!d || !a || !b){ toast('Fill date, start and end', true); return; }
+    const start = new Date(d+'T'+a+':00').getTime();
+    let end = new Date(d+'T'+b+':00').getTime();
+    if(end <= start) end += 86400000;
+    const now = Date.now();
+    state.clock.sessions.push({ id:'c'+now+Math.random().toString(36).slice(2,6), start, end, updatedAt:now, deleted:false });
+    $('mt-start').value=''; $('mt-end').value='';
+    $('manual-form').classList.remove('on');
+    saveLocal(); renderClock();
+    toast('Added '+fmtHM(end-start)+' ✓');
+  };
+  setInterval(()=>{
+    if(state.clock.active && document.getElementById('view-clock').classList.contains('on')) renderClock();
+  }, 1000);
+}
+
+/* ============================================================
    LOG (spreadsheet view — daily rows, monthly + annual averages)
    ============================================================ */
 const LOG_COLS = [
@@ -1139,7 +1295,7 @@ function initLog(){
 /* ============================================================
    NAVIGATION
    ============================================================ */
-const TITLES = {health:'Health', checkin:'Check-In', log:'Log', todo:'House', trends:'Trends'};
+const TITLES = {health:'Health', clock:'Clock', checkin:'Check-In', log:'Log', todo:'House', trends:'Trends'};
 function switchView(name){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
   $('view-'+name).classList.add('on');
@@ -1147,6 +1303,7 @@ function switchView(name){
   $('page-title').textContent = TITLES[name];
   window.scrollTo({top:0});
   if(name==='health') renderHealth();
+  if(name==='clock') renderClock();
   if(name==='log') renderLog();
   if(name==='todo') renderTodo();
   if(name==='trends') renderTrends();
@@ -1157,7 +1314,7 @@ function switchView(name){
    ============================================================ */
 function payload(){
   return { v:1, app:'healthquest', profile:state.profile, entries:state.entries,
-           todos:state.todos, archivedXp:state.archivedXp, savedAt:Date.now() };
+           todos:state.todos, archivedXp:state.archivedXp, clock:state.clock, savedAt:Date.now() };
 }
 function mergeIn(remote){
   if(!remote || typeof remote!=='object') return;
@@ -1177,6 +1334,19 @@ function mergeIn(remote){
   }
   if(typeof remote.archivedXp==='number') state.archivedXp = Math.max(state.archivedXp, remote.archivedXp);
   if(remote.profile && (remote.profile.updatedAt||0) > (state.profile.updatedAt||0)) state.profile = remote.profile;
+  /* clock: sessions newest-per-id, active state newest-wins */
+  if(remote.clock){
+    const byId = {}; state.clock.sessions.forEach(s=>byId[s.id]=s);
+    (remote.clock.sessions||[]).forEach(r=>{
+      const l = byId[r.id];
+      if(!l) state.clock.sessions.push(r);
+      else if((r.updatedAt||0) > (l.updatedAt||0)) Object.assign(l, r);
+    });
+    if((remote.clock.updatedAt||0) > (state.clock.updatedAt||0)){
+      state.clock.active = remote.clock.active;
+      state.clock.updatedAt = remote.clock.updatedAt;
+    }
+  }
 }
 async function gh(path, opts={}){
   const res = await fetch('https://api.github.com'+path, Object.assign({
@@ -1314,13 +1484,13 @@ function initSettings(){
 /* ============================================================
    BOOT
    ============================================================ */
-function renderAll(){ renderHealth(); renderTodo(); renderTrends(); renderLog(); loadEntryToForm(); }
+function renderAll(){ renderHealth(); renderTodo(); renderTrends(); renderLog(); renderClock(); loadEntryToForm(); }
 function boot(){
   loadLocal();
   document.querySelectorAll('.nav-item').forEach(n=>{ n.onclick = ()=> switchView(n.dataset.view); });
   $('btn-log-today').onclick = ()=>{ $('ci-date').value = todayKey(); loadEntryToForm(); switchView('checkin'); };
   $('calib-x').onclick = ()=>{ state.misc.calibDismissed = true; saveLocal(); $('calib-banner').style.display='none'; };
-  initCheckin(); initTodo(); initSettings(); initLog();
+  initCheckin(); initTodo(); initSettings(); initLog(); initClock();
   renderAll();
   if(auth.token && auth.gistId) syncNow(true);
 }
